@@ -1,0 +1,16 @@
+services:
+  hindsight:
+    image: images.hindsight.ai/hindsight:latest
+    ports:
+      - "8888:8888"
+      - "9999:9999"
+    environment:
+      HINDSIGHT_API_LLM_API_KEY: ${GROQ_API_KEY}
+      HINDSIGHT_API_LLM_PROVIDER: groq
+      HINDSIGHT_API_LLM_MODEL: ${HINDSIGHT_LLM_MODEL:-openai/gpt-oss-20b}
+      HINDSIGHT_API_WORKER_ID: recalliq-local
+    volumes:
+      - hindsight-data:/home/hindsight/.pg0
+    restart: unless-stopped
+volumes:
+  hindsight-data:
